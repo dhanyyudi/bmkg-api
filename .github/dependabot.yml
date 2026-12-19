@@ -4,53 +4,66 @@ updates:
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "09:00"
-    open-pull-requests-limit: 10
-    reviewers:
-      - "dhanypedia"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 5
     assignees:
-      - "dhanypedia"
+      - "dhanyyudi"
     labels:
       - "dependencies"
       - "python"
     commit-message:
       prefix: "deps"
       include: "scope"
+    groups:
+      python:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   # GitHub Actions dependencies
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "09:00"
+      timezone: "Asia/Jakarta"
     open-pull-requests-limit: 5
-    reviewers:
-      - "dhanypedia"
     assignees:
-      - "dhanypedia"
+      - "dhanyyudi"
     labels:
       - "dependencies"
       - "github-actions"
     commit-message:
       prefix: "ci"
       include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   # Docker dependencies
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "09:00"
+      timezone: "Asia/Jakarta"
     open-pull-requests-limit: 5
-    reviewers:
-      - "dhanypedia"
+    assignees:
+      - "dhanyyudi"
     labels:
       - "dependencies"
       - "docker"
     commit-message:
       prefix: "deps"
       include: "scope"
+    groups:
+      docker:
+        patterns:
+          - "*"
