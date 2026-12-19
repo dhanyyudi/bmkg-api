@@ -1,6 +1,6 @@
 [project]
 name = "bmkg-api-mcp"
-version = "1.0.2"
+version = "2.0.0"
 description = "MCP Server for BMKG Indonesia - Weather, Earthquake, and Region Data for AI Assistants"
 requires-python = ">=3.12"
 readme = "README.md"
@@ -27,6 +27,7 @@ dependencies = [
     "slowapi>=0.1.9",
     "cachetools>=5.0",
     "mcp>=1.0.0",
+    "fastmcp>=2.3.0",
 ]
 
 [project.optional-dependencies]
@@ -41,7 +42,7 @@ bmkg-mcp-http = "mcp_server.http_server:main"
 
 [project.urls]
 Homepage = "https://github.com/dhanyyudi/bmkg-api"
-Documentation = "https://bmkg-restapi.vercel.app/docs"
+Documentation = "https://bmkg-api.dhanypedia.com/docs"
 Repository = "https://github.com/dhanyyudi/bmkg-api"
 Issues = "https://github.com/dhanyyudi/bmkg-api/issues"
 
