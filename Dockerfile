@@ -1,5 +1,5 @@
 # Stage 1: build the website (web/) into static files
-FROM node:22-slim AS web
+FROM node:25-slim AS web
 
 WORKDIR /src/web
 
