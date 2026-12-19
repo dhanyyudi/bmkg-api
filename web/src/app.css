@@ -1,0 +1,301 @@
+/* Direction: DESIGN.md. The site is a map sheet after Peta Rupabumi Indonesia. */
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource/source-code-pro/latin-400.css';
+@import '@fontsource/source-code-pro/latin-500.css';
+
+:root {
+	/* One superfamily gives the three voices of a map label: upright for
+	   places, serif italic for water, fixed width for coordinates. */
+	--font-sans: 'Source Sans 3 Variable', 'Helvetica Neue', Arial, sans-serif;
+	--font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+	--font-mono: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace;
+
+	/* Peta Rupabumi conventions: every colour has one job. */
+	--paper: #ffffff;
+	--ink: #111111; /* text, place names, neatlines */
+	--ink-2: #4a4a4a; /* secondary text */
+	--hair: #c4c4c4; /* table and form hairlines */
+	--tint: #f3f3f0; /* code and table heads: unprinted margin */
+	--water: #d7ebf6; /* sea */
+	--water-ink: #1b4aa0; /* water names; links and buttons */
+	--land: #d5e6c3; /* land (vegetation) */
+	--land-edge: #6f9452; /* coastline */
+	--foreign: #ebebe5; /* land outside Indonesia */
+	--relief: #8a5a2b; /* relief: seismogram, depths */
+	--alert: #c1121f; /* what matters: epicentres, warnings, errors */
+
+	--page: 1180px;
+	color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 76px;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 17px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--water-ink);
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+code,
+kbd,
+pre,
+.mono {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+}
+
+.mono {
+	font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+	border-radius: 0;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+.sheet {
+	width: min(var(--page), 100% - 40px);
+	margin-inline: auto;
+}
+
+/* A block of the sheet: its name in the margin, its content beside it. */
+.block {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 16px 40px;
+	padding-top: 18px;
+	margin-top: 64px;
+	border-top: 1px solid var(--ink);
+}
+
+.block > header {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+}
+
+.block > header h2 {
+	font-size: 1.3125rem;
+}
+
+.block > header p {
+	font-size: 0.9375rem;
+	color: var(--ink-2);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid var(--ink);
+	background: var(--paper);
+	color: var(--ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.btn:hover {
+	background: var(--tint);
+}
+
+.btn.primary {
+	background: var(--water-ink);
+	border-color: var(--water-ink);
+	color: #ffffff;
+}
+
+.btn.primary:hover {
+	background: #153a80;
+}
+
+.btn.small {
+	min-height: 34px;
+	padding: 0 12px;
+	font-size: 0.9375rem;
+	font-weight: 400;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+	.btn.small {
+		min-height: 44px;
+	}
+}
+
+.btn:disabled {
+	color: var(--ink-2);
+	border-color: var(--hair);
+	background: var(--tint);
+	cursor: not-allowed;
+}
+
+.method {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--ink-2);
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+}
+
+.table th {
+	text-align: left;
+	font-weight: 600;
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--ink);
+	vertical-align: bottom;
+}
+
+.table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--hair);
+	vertical-align: top;
+}
+
+.table-scroll {
+	overflow-x: auto;
+	/* Contains the visually hidden labels inside the table: positioned against
+	   the page instead, they would widen it on narrow screens. */
+	position: relative;
+}
+
+/* Long-form pages */
+.prose {
+	display: grid;
+	gap: 14px;
+	max-width: 760px;
+}
+
+.prose h2 {
+	font-size: 1.375rem;
+	margin-top: 36px;
+	padding-top: 14px;
+	border-top: 1px solid var(--ink);
+	scroll-margin-top: 80px;
+}
+
+.prose h3 {
+	font-size: 1.0625rem;
+	margin-top: 12px;
+}
+
+.prose ul,
+.prose ol {
+	margin: 0;
+	padding-left: 22px;
+	display: grid;
+	gap: 6px;
+}
+
+.prose :not(pre) > code {
+	padding: 1px 4px;
+	background: var(--tint);
+}
+
+.page-head {
+	padding: 44px 0 4px;
+	display: grid;
+	gap: 12px;
+	max-width: 760px;
+}
+
+.page-head h1 {
+	font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+.page-head p {
+	font-size: 1.125rem;
+	color: var(--ink-2);
+}
+
+.page-body {
+	padding: 8px 0 56px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+	.block {
+		grid-template-columns: minmax(0, 1fr);
+		margin-top: 48px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
