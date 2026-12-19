@@ -1,5 +1,7 @@
 # BMKG API
 
+<!-- mcp-name: io.github.dhanyyudi/bmkg-api -->
+
 [![Docker](https://github.com/dhanyyudi/bmkg-api/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/dhanyyudi/bmkg-api/actions/workflows/docker-publish.yml)
 [![PyPI](https://img.shields.io/pypi/v/bmkg-api-mcp.svg)](https://pypi.org/project/bmkg-api-mcp/)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
@@ -15,7 +17,7 @@
 
 Free REST API for Indonesian weather forecasts, earthquake data, weather warnings, and region lookup from BMKG.
 
-**🌐 Demo:** [https://bmkg-restapi.vercel.app](https://bmkg-restapi.vercel.app)
+**🌐 Demo:** [https://bmkg-api.dhanypedia.com](https://bmkg-api.dhanypedia.com)
 
 ### ⚠️ Important Notice
 
@@ -29,7 +31,7 @@ This is a **demo/public instance** with rate limits (30 requests/minute) to ensu
 - 🌤️ **Weather Forecast** — 3-day forecasts & current weather for any kelurahan/desa in Indonesia
 - ⚠️ **Weather Warnings (Nowcast)** — Real-time severe weather alerts with affected area polygons
 - 📍 **Region Lookup** — Indonesian provinces, districts, subdistricts, villages, plus search
-- 📊 **Auto-generated Docs** — Interactive API documentation at `/docs`
+- 📊 **Docs** — Interactive documentation at `/docs`, generated OpenAPI reference at `/redoc`
 - ⚡ **Caching** — Fast responses with in-memory cache (configurable TTL)
 - 🌐 **CORS Enabled** — Use from any frontend
 - 🔓 **No API Key Required** — Simple, anonymous access
@@ -41,19 +43,19 @@ This is a **demo/public instance** with rate limits (30 requests/minute) to ensu
 
 ```bash
 # Latest earthquake
-curl https://bmkg-restapi.vercel.app/v1/earthquake/latest
+curl https://bmkg-api.dhanypedia.com/v1/earthquake/latest
 
 # Weather forecast for Pejaten Barat, Pasar Minggu, Jakarta Selatan
-curl https://bmkg-restapi.vercel.app/v1/weather/31.74.04.1006
+curl https://bmkg-api.dhanypedia.com/v1/weather/31.74.04.1006
 
 # Current weather
-curl https://bmkg-restapi.vercel.app/v1/weather/31.74.04.1006/current
+curl https://bmkg-api.dhanypedia.com/v1/weather/31.74.04.1006/current
 
 # Active weather warnings
-curl https://bmkg-restapi.vercel.app/v1/nowcast
+curl https://bmkg-api.dhanypedia.com/v1/nowcast
 
 # Search regions
-curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=tebet
+curl https://bmkg-api.dhanypedia.com/v1/wilayah/search?q=tebet
 ```
 
 ### API Endpoints
@@ -76,6 +78,7 @@ curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=tebet
 | Endpoint | Description |
 |----------|-------------|
 | `GET /v1/nowcast` | Active weather warnings by province |
+| `GET /v1/nowcast/warnings` | All active warnings in full, with polygons, in one request |
 | `GET /v1/nowcast/{alert_code}` | Warning detail with affected area polygons |
 | `GET /v1/nowcast/check?location=` | Check warnings for a specific location |
 
@@ -88,7 +91,7 @@ curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=tebet
 | `GET /v1/wilayah/villages?subdistrict_code=` | List villages |
 | `GET /v1/wilayah/search?q={query}` | Search regions |
 
-**Full documentation:** [https://bmkg-restapi.vercel.app/docs](https://bmkg-restapi.vercel.app/docs)
+**Full documentation:** [https://bmkg-api.dhanypedia.com/docs](https://bmkg-api.dhanypedia.com/docs)
 
 ### 🤖 MCP Server (for AI Assistants)
 
@@ -126,15 +129,23 @@ For MCP clients that support Streamable HTTP transport:
 
 **Claude Code:**
 ```bash
-claude mcp add --transport http bmkg-api https://mcp-bmkg.dhanypedia.it.com/mcp
+claude mcp add --transport http bmkg https://mcp-bmkg.dhanypedia.com/mcp
 ```
+
+Or as a plugin:
+```bash
+claude plugin marketplace add dhanyyudi/bmkg-api
+claude plugin install bmkg@bmkg-api
+```
+
+**Clients that only support stdio** can bridge to the hosted server with `npx -y mcp-remote https://mcp-bmkg.dhanypedia.com/mcp`.
 
 **Claude Desktop (Settings → MCP):**
 ```json
 {
   "mcpServers": {
     "bmkg-api": {
-      "url": "https://mcp-bmkg.dhanypedia.it.com/mcp"
+      "url": "https://mcp-bmkg.dhanypedia.com/mcp"
     }
   }
 }
@@ -144,14 +155,14 @@ claude mcp add --transport http bmkg-api https://mcp-bmkg.dhanypedia.it.com/mcp
 1. Click "Add New MCP Server"
 2. Name: `bmkg-api`
 3. Type: `http`
-4. URL: `https://mcp-bmkg.dhanypedia.it.com/mcp`
+4. URL: `https://mcp-bmkg.dhanypedia.com/mcp`
 
 **VS Code (Cline/Roo Code):**
 ```json
 {
   "mcpServers": {
     "bmkg-api": {
-      "url": "https://mcp-bmkg.dhanypedia.it.com/mcp",
+      "url": "https://mcp-bmkg.dhanypedia.com/mcp",
       "disabled": false,
       "autoApprove": []
     }
@@ -163,14 +174,17 @@ claude mcp add --transport http bmkg-api https://mcp-bmkg.dhanypedia.it.com/mcp
 1. Open Cascade → MCP Servers
 2. Click "+ Add Custom Server"
 3. Select "HTTP Transport"
-4. Enter URL: `https://mcp-bmkg.dhanypedia.it.com/mcp`
+4. Enter URL: `https://mcp-bmkg.dhanypedia.com/mcp`
 
 ---
 
 #### Option B: Stdio Transport (Local Installation)
 
 ```bash
-# Via pipx (recommended)
+# No install needed with uv: use "uvx bmkg-api-mcp" as the command
+uvx bmkg-api-mcp --version
+
+# Via pipx
 pipx install bmkg-api-mcp
 
 # Via pip
@@ -212,7 +226,7 @@ Add this to your config:
 }
 ```
 
-#### Available Tools (15)
+#### Available Tools (13)
 
 | Category | Tools |
 |----------|-------|
@@ -220,7 +234,6 @@ Add this to your config:
 | **🌤️ Weather** | `get_weather_forecast`, `get_current_weather` |
 | **⚠️ Nowcast** | `get_weather_warnings`, `check_location_warnings` |
 | **📍 Region** | `search_regions`, `get_provinces`, `get_districts`, `get_subdistricts`, `get_villages` |
-| **🔧 Utility** | `get_cache_stats`, `debug_ping` |
 
 #### Example Prompts
 
@@ -237,6 +250,8 @@ Try these natural language queries in your AI assistant:
 
 #### Features
 
+- 📦 **One response format** — Every tool returns `status`, `data`, `error` and `meta`, with stable error codes ([details](MCP_SETUP.md#response-format))
+- 🔒 **Read-only** — All tools are annotated as read-only
 - ⚡ **Caching** — Smart TTL-based caching for optimal performance
 - 🐛 **Debug Mode** — Run `bmkg-api-mcp --debug` for verbose logging
 - 🔌 **7 Specialized Prompts** — Earthquake, weather, region, emergency, travel, research, and daily briefing assistants
@@ -265,17 +280,14 @@ cd bmkg-api
 make setup
 source venv/bin/activate
 make dev     # starts server on http://localhost:8099
+make web     # builds the website (web/, needs Node 22+) into ./landing
 ```
 
-#### Option 3: Vercel (Serverless)
-
-Deploy to Vercel with one click — the `api/index.py` and `vercel.json` are pre-configured.
-
-See [Self-Hosting Guide](https://bmkg-restapi.vercel.app/self-host.html) for detailed instructions.
+See [Self-Hosting Guide](https://bmkg-api.dhanypedia.com/self-host.html) for detailed instructions.
 
 ### Code Examples
 
-Available on the [landing page](https://bmkg-restapi.vercel.app) for: **cURL**, **JavaScript**, **Python**, **Go**, **PHP**, **Ruby**, and **Dart (Flutter)**.
+Available on the [landing page](https://bmkg-api.dhanypedia.com) for: **cURL**, **JavaScript**, **Python**, **Go**, **PHP**, **Ruby**, and **Dart (Flutter)**.
 
 ---
 
@@ -284,7 +296,7 @@ Available on the [landing page](https://bmkg-restapi.vercel.app) for: **cURL**, 
 
 API REST gratis untuk prakiraan cuaca, data gempa bumi, peringatan cuaca, dan pencarian wilayah Indonesia dari BMKG.
 
-**🌐 Demo:** [https://bmkg-restapi.vercel.app](https://bmkg-restapi.vercel.app)
+**🌐 Demo:** [https://bmkg-api.dhanypedia.com](https://bmkg-api.dhanypedia.com)
 
 ### ⚠️ Pemberitahuan Penting
 
@@ -298,7 +310,7 @@ Ini adalah **instance demo/publik** dengan batasan rate limit (30 request/menit)
 - 🌤️ **Prakiraan Cuaca** — 3 hari & cuaca saat ini untuk lokasi mana pun di Indonesia
 - ⚠️ **Peringatan Cuaca (Nowcast)** — Peringatan dini real-time dengan poligon area terdampak
 - 📍 **Pencarian Wilayah** — Provinsi, kabupaten, kecamatan, desa, plus pencarian
-- 📊 **Dokumentasi Auto** — Dokumentasi API interaktif di `/docs`
+- 📊 **Dokumentasi** — Dokumentasi interaktif di `/docs`, referensi OpenAPI di `/redoc`
 - ⚡ **Caching** — Response cepat dengan cache lokal (TTL bisa dikonfigurasi)
 - 🌐 **CORS Enabled** — Bisa dipakai dari frontend mana saja
 - 🔓 **Tanpa API Key** — Akses sederhana dan anonim
@@ -310,19 +322,19 @@ Ini adalah **instance demo/publik** dengan batasan rate limit (30 request/menit)
 
 ```bash
 # Gempa terbaru
-curl https://bmkg-restapi.vercel.app/v1/earthquake/latest
+curl https://bmkg-api.dhanypedia.com/v1/earthquake/latest
 
 # Prakiraan cuaca Pejaten Barat, Pasar Minggu, Jakarta Selatan
-curl https://bmkg-restapi.vercel.app/v1/weather/31.74.04.1006
+curl https://bmkg-api.dhanypedia.com/v1/weather/31.74.04.1006
 
 # Cuaca saat ini
-curl https://bmkg-restapi.vercel.app/v1/weather/31.74.04.1006/current
+curl https://bmkg-api.dhanypedia.com/v1/weather/31.74.04.1006/current
 
 # Peringatan cuaca aktif
-curl https://bmkg-restapi.vercel.app/v1/nowcast
+curl https://bmkg-api.dhanypedia.com/v1/nowcast
 
 # Cari wilayah
-curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=wiradesa
+curl https://bmkg-api.dhanypedia.com/v1/wilayah/search?q=wiradesa
 ```
 
 ### Endpoint API
@@ -345,6 +357,7 @@ curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=wiradesa
 | Endpoint | Deskripsi |
 |----------|-----------|
 | `GET /v1/nowcast` | Peringatan cuaca aktif per provinsi |
+| `GET /v1/nowcast/warnings` | Semua peringatan aktif secara lengkap, dengan poligon, dalam satu permintaan |
 | `GET /v1/nowcast/{alert_code}` | Detail peringatan dengan poligon area |
 | `GET /v1/nowcast/check?location=` | Cek peringatan untuk lokasi tertentu |
 
@@ -357,7 +370,7 @@ curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=wiradesa
 | `GET /v1/wilayah/villages?subdistrict_code=` | Daftar desa/kelurahan |
 | `GET /v1/wilayah/search?q={query}` | Cari wilayah |
 
-**Dokumentasi lengkap:** [https://bmkg-restapi.vercel.app/docs](https://bmkg-restapi.vercel.app/docs)
+**Dokumentasi lengkap:** [https://bmkg-api.dhanypedia.com/docs](https://bmkg-api.dhanypedia.com/docs)
 
 ### 🤖 MCP Server (untuk AI Assistants)
 
@@ -365,7 +378,22 @@ curl https://bmkg-restapi.vercel.app/v1/wilayah/search?q=wiradesa
 
 Gunakan data BMKG langsung di **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **Zed**, dan AI assistants lain yang kompatibel dengan MCP.
 
-#### Instalasi
+#### Tanpa Instalasi (Server Ter-hosting)
+
+Endpoint: `https://mcp-bmkg.dhanypedia.com/mcp` (Streamable HTTP, tanpa API key).
+
+```bash
+# Claude Code
+claude mcp add --transport http bmkg https://mcp-bmkg.dhanypedia.com/mcp
+
+# Atau sebagai plugin Claude Code
+claude plugin marketplace add dhanyyudi/bmkg-api
+claude plugin install bmkg@bmkg-api
+```
+
+Untuk klien lain, lihat [MCP_SETUP.md](MCP_SETUP.md).
+
+#### Instalasi Lokal
 
 ```bash
 # Via pipx (direkomendasikan)
@@ -412,7 +440,7 @@ Tambahkan ke config:
 }
 ```
 
-#### Tools Tersedia (15)
+#### Tools Tersedia (13)
 
 | Kategori | Tools |
 |----------|-------|
@@ -420,7 +448,6 @@ Tambahkan ke config:
 | **🌤️ Cuaca** | `get_weather_forecast`, `get_current_weather` |
 | **⚠️ Nowcast** | `get_weather_warnings`, `check_location_warnings` |
 | **📍 Wilayah** | `search_regions`, `get_provinces`, `get_districts`, `get_subdistricts`, `get_villages` |
-| **🔧 Utility** | `get_cache_stats`, `debug_ping` |
 
 #### Contoh Prompt
 
@@ -437,6 +464,8 @@ Coba query bahasa alami ini di AI assistant Anda:
 
 #### Fitur
 
+- 📦 **Satu format respons** — Semua tool mengembalikan `status`, `data`, `error`, dan `meta`, dengan kode error yang stabil ([detail](MCP_SETUP.md#response-format))
+- 🔒 **Read-only** — Semua tool ditandai read-only
 - ⚡ **Caching** — Caching cerdas dengan TTL untuk performa optimal
 - 🐛 **Debug Mode** — Jalankan `bmkg-api-mcp --debug` untuk logging detail
 - 🔌 **7 Prompt Spesialis** — Asisten gempa, cuaca, wilayah, darurat, travel, riset, dan briefing harian
@@ -465,17 +494,14 @@ cd bmkg-api
 make setup
 source venv/bin/activate
 make dev     # jalankan server di http://localhost:8099
+make web     # build situs (web/, butuh Node 22+) ke ./landing
 ```
 
-#### Opsi 3: Vercel (Serverless)
-
-Deploy ke Vercel — `api/index.py` dan `vercel.json` sudah dikonfigurasi.
-
-Lihat [Panduan Self-Hosting](https://bmkg-restapi.vercel.app/self-host.html) untuk detail.
+Lihat [Panduan Self-Hosting](https://bmkg-api.dhanypedia.com/self-host.html) untuk detail.
 
 ### Contoh Kode
 
-Tersedia di [halaman utama](https://bmkg-restapi.vercel.app) untuk: **cURL**, **JavaScript**, **Python**, **Go**, **PHP**, **Ruby**, dan **Dart (Flutter)**.
+Tersedia di [halaman utama](https://bmkg-api.dhanypedia.com) untuk: **cURL**, **JavaScript**, **Python**, **Go**, **PHP**, **Ruby**, dan **Dart (Flutter)**.
 
 ---
 
