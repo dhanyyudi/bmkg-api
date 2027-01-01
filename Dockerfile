@@ -1,5 +1,5 @@
 # Stage 1: build the website (web/) into static files
-FROM node:22-slim AS web
+FROM node:26-slim AS web
 
 WORKDIR /src/web
 
@@ -13,7 +13,7 @@ RUN npm run build
 
 
 # Stage 2: the API, serving the built website
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
